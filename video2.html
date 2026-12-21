@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video 2 · Measuring the world with echoes · High School / Pre-university</title>
+<meta name="theme-color" content="#1A1714">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main" data-level="2">
+
+  <div class="wrap page-head">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="gallery.html">Videos</a> / Video 2</div>
+    <nav class="levels" aria-label="Video level">
+      <a href="video1.html">1 · Junior</a><a href="video2.html" aria-current="page">2 · High school</a><a href="video3.html">3 · Undergrad</a>
+    </nav>
+    <div class="head-row">
+      <div>
+        <span class="chip">Video 2 · High school · pre-university</span>
+        <h1 style="margin-top:1rem">Measuring the world with <em>echoes</em></h1>
+      </div>
+      <div class="bit" data-bit="2"></div>
+    </div>
+  </div>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="player">
+        <video src="assets/video2.mp4" controls preload="metadata" playsinline></video>
+        <div class="soon">
+          <div>
+            <div class="bit" data-bit="2"></div>
+            <h2>Video coming soon</h2>
+            <p>Bit is still timing its echoes.</p>
+            <p class="hint">Team: put the file at <code>assets/video2.mp4</code> and it will play here.</p>
+          </div>
+        </div>
+      </div>
+      <div class="video-meta"><span>Length: <b data-duration>…</b></span><span>Level: Applied reasoning</span><span>Sensor: ultrasonic distance</span></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Summary</div>
+        <div class="prose read">
+          <p>Bit’s <span class="term" data-term="ultrasonic">ultrasonic sensor</span> sends out a sound pulse and times the echo. The sound travels to the object <i>and back</i>, so we halve the trip:</p>
+          <div class="formula">distance = speed × time ÷ 2</div>
+          <p>With sound at about 343 m/s, an echo that takes 24 ms means a wall about 4.1 m away. But every reading wobbles a little (<span class="term" data-term="noise">noise</span>), so robots repeat the measurement and take the <span class="term" data-term="average">average</span>.</p>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Worked example</div>
+        <ul class="keys">
+          <li>Echo time: 24 ms = 0.024 s</li>
+          <li>343 × 0.024 = 8.23 m (there and back)</li>
+          <li>8.23 ÷ 2 ≈ <b>4.1 m</b> to the wall</li>
+        </ul>
+        <p style="margin-top:1.25rem"><a class="btn small" href="interactive.html#echo">Try it in the echo simulator <span class="arr">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="card challenge" data-type="number" data-answer="2.06" data-tol="0.06"
+           data-ok="343 × 0.012 = 4.116 m there and back, so the wall is 4.116 ÷ 2 ≈ 2.06 m away."
+           data-no="Remember the sound goes to the wall and comes back. Convert 12 ms to seconds, multiply by 343, then halve it.">
+        <div class="tagline">Mini challenge</div>
+        <h3>Bit’s echo comes back after 12 ms. How far away is the wall?</h3>
+        <p class="mute">Use 343 m/s for the speed of sound. Give your answer in metres.</p>
+        <div class="answer-row">
+          <label for="c2">Distance</label>
+          <span class="field"><input id="c2" inputmode="decimal" autocomplete="off" placeholder="0.00"><span>m</span></span>
+          <button class="btn primary small" type="button" data-check>Check</button>
+          <button class="btn ghost small" type="button" data-hint>Show hint</button>
+        </div>
+        <div class="hint-box">12 ms = 0.012 s. Then distance = 343 × 0.012 ÷ 2.</div>
+        <div class="feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="next">
+        <a href="video1.html"><small>← Previous level</small><b>Video 1 · Can robots really see?</b></a>
+        <a class="right" href="video3.html"><small>Next level →</small><b>Video 3 · Does the robot feel anything?</b></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
