@@ -4,92 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Video 3 · Does the robot feel anything? · Undergraduate / Professional</title>
-<meta name="theme-color" content="#1A1714">
+<meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="subnav">
+  <div class="wrap">
+    <span class="title">Video 3</span>
+    <nav aria-label="Videos"><a href="video1.html">Video 1 · Junior</a><a href="video2.html">Video 2 · High school</a><a href="video3.html" aria-current="page">Video 3 · Undergrad</a></nav>
+    <a class="btn small" href="interactive.html#fusion">Try it in the lab</a>
+  </div>
+</div>
 <main id="main" data-level="3">
 
-  <div class="wrap page-head">
-    <div class="crumbs"><a href="index.html">Home</a> / <a href="gallery.html">Videos</a> / Video 3</div>
-    <nav class="levels" aria-label="Video level">
-      <a href="video1.html">1 · Junior</a><a href="video2.html">2 · High school</a><a href="video3.html" aria-current="page">3 · Undergrad</a>
-    </nav>
-    <div class="head-row">
-      <div>
-        <span class="chip">Video 3 · Undergraduate · professional</span>
-        <h1 style="margin-top:1rem">Does the robot <em>feel</em> anything?</h1>
-      </div>
-      <div class="bit" data-bit="3"></div>
-    </div>
+  <div class="wrap vhead">
+    <p class="who">Video 3 · Undergraduate · professional</p>
+    <h1>Does the robot feel anything?</h1>
+    <p class="sub" style="max-width:34em;margin:0 auto">Uncertainty, sensor fusion, and the question engineering can’t answer.</p>
   </div>
 
-  <section class="tight">
-    <div class="wrap">
-      <div class="player">
-        <video src="assets/video3.mp4" controls preload="metadata" playsinline></video>
-        <div class="soon">
-          <div>
-            <div class="bit" data-bit="3"></div>
-            <h2>Video coming soon</h2>
-            <p>Bit is still fusing its sensors.</p>
-            <p class="hint">Team: put the file at <code>assets/video3.mp4</code> and it will play here.</p>
-          </div>
+  <div class="wrap">
+    <div class="player">
+      <video src="assets/video3.mp4" controls preload="metadata" playsinline></video>
+      <div class="soon">
+        <div class="art" data-art="3"></div>
+        <div class="msg">
+          <h2>Video coming soon.</h2>
+          <p>We’re still editing this one. The fusion demo in the lab shows the same idea.</p>
+          <p class="hint">For the team: save the file as <code>assets/video3.mp4</code> and it will play here automatically.</p>
         </div>
       </div>
-      <div class="video-meta"><span>Length: <b data-duration>…</b></span><span>Level: Formal explanation</span><span>Topic: uncertainty and sensor fusion</span></div>
     </div>
-  </section>
+    <div class="vmeta"><span>Length <b data-duration>3–5 min</b></span><span>Level <b>Formal explanation</b></span><span>Sensor <b>IMU + GPS (fusion)</b></span></div>
+  </div>
 
-  <section class="tight">
-    <div class="wrap split">
+  <section>
+    <div class="wrap cols-2">
       <div>
-        <div class="eyebrow">Summary</div>
-        <div class="prose read">
-          <p>Sensors work by <span class="term" data-term="transduction">transduction</span>, converting energy from one form to another. We can follow the whole chain, from spoon to bowl to air to electrical signal, yet nothing in that chain explains why a clink <i>sounds like</i> anything. This is the <span class="term" data-term="hardproblem">hard problem of consciousness</span> (Chalmers, 1995).</p>
-          <p>On the engineering side, every sensor has uncertainty. An <span class="term" data-term="imu">IMU</span> is fast but <span class="term" data-term="drift">drifts</span>; <span class="term" data-term="gps">GPS</span> doesn’t drift but is jumpy. <span class="term" data-term="fusion">Sensor fusion</span> (with <span class="term" data-term="kalman">Kalman</span> and <span class="term" data-term="particle">particle filters</span>) combines them into one estimate of the robot’s <span class="term" data-term="pose">pose</span> that is better than either sensor alone.</p>
-        </div>
+        <h2>Two imperfect sensors beat one.</h2>
+        <div class="ill reveal" style="margin-top:2rem;padding:1rem" data-lab="fusion"></div>
       </div>
-      <div>
-        <div class="eyebrow">Fusing two readings</div>
-        <p class="mute" style="font-size:.95rem">Weight each sensor by how much you trust it, which is 1 ÷ its <span class="term" data-term="variance">variance</span>:</p>
-        <div class="formula">x̂ = (x₁/σ₁² + x₂/σ₂²) ÷ (1/σ₁² + 1/σ₂²)</div>
-        <ul class="keys">
-          <li>The more precise sensor pulls the estimate towards itself.</li>
-          <li>The fused uncertainty is smaller than either sensor’s alone.</li>
-          <li>A Kalman filter repeats this every time a new reading arrives.</li>
-        </ul>
-        <p style="margin-top:1.25rem"><a class="btn small" href="interactive.html#fusion">Open the fusion demo <span class="arr">→</span></a></p>
+      <div class="prose">
+        <p>Every sensor has uncertainty. An <span class="term" data-term="imu">IMU</span> is fast but <span class="term" data-term="drift">drifts</span>. <span class="term" data-term="gps">GPS</span> doesn’t drift but is jumpy. <strong><span class="term" data-term="fusion">Sensor fusion</span> combines them into one estimate of the robot’s <span class="term" data-term="pose">pose</span> that is better than either alone</strong>, usually with <span class="term" data-term="kalman">Kalman</span> or <span class="term" data-term="particle">particle filters</span>.</p>
+        <div class="formula">x̂ = (x₁/σ₁² + x₂/σ₂²) ÷ (1/σ₁² + 1/σ₂²)<small>Weight each reading by how much you trust it: 1 ÷ its <span class="term" data-term="variance">variance</span>.</small></div>
+        <p>And yet: we can follow <span class="term" data-term="transduction">transduction</span> from spoon to bowl to air to electrical signal, and nothing in that chain explains why a clink <em>sounds like</em> anything. That’s the <span class="term" data-term="hardproblem">hard problem of consciousness</span> (Chalmers, 1995).</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="figures reveal">
+        <div><div class="n">3 + 3</div><p>An IMU has 3 accelerometers and 3 gyroscopes, sometimes 3 magnetometers too.</p></div>
+        <div><div class="n">1 / σ²</div><p>How much to trust a sensor. Less spread means more weight.</p></div>
+        <div><div class="n">1995</div><p>Chalmers names the hard problem: explaining the mechanism isn’t explaining experience.</p></div>
       </div>
     </div>
   </section>
 
   <section class="tight">
     <div class="wrap">
-      <div class="card challenge" data-type="number" data-answer="2.06" data-tol="0.02"
+      <div class="challenge reveal" data-type="number" data-answer="2.06" data-tol="0.02"
            data-ok="Weights: 1/0.1² = 100 and 1/0.2² = 25. So x̂ = (100×2.0 + 25×2.3) ÷ 125 = 257.5 ÷ 125 = 2.06 m. The fused σ is √(1/125) ≈ 0.089 m, better than either sensor."
            data-no="Work out each weight as 1/σ². The sensor with the smaller σ gets the bigger weight, so the answer should sit closer to 2.0 m than to 2.3 m.">
-        <div class="tagline">Mini challenge</div>
-        <h3>Sensor A reads 2.0 m (σ = 0.1 m). Sensor B reads 2.3 m (σ = 0.2 m). What is the fused estimate?</h3>
-        <p class="mute">Use inverse-variance weighting. Give your answer in metres to 2 decimal places.</p>
+        <p class="label">Quick check</p>
+        <h2>Sensor A reads 2.0 m (σ = 0.1 m). Sensor B reads 2.3 m (σ = 0.2 m). What’s the fused estimate?</h2>
+        <p>Use inverse-variance weighting. Answer in metres to 2 decimal places.</p>
         <div class="answer-row">
-          <label for="c3">Fused estimate</label>
+          <label class="sr-only" for="c3">Fused estimate in metres</label>
           <span class="field"><input id="c3" inputmode="decimal" autocomplete="off" placeholder="0.00"><span>m</span></span>
-          <button class="btn primary small" type="button" data-check>Check</button>
-          <button class="btn ghost small" type="button" data-hint>Show hint</button>
+          <button class="btn" type="button" data-check>Check</button>
+          <button class="btn ghost" type="button" data-hint>Show hint</button>
         </div>
         <div class="hint-box">Weight of A = 1/0.1² = 100. Weight of B = 1/0.2² = 25. Multiply each reading by its weight, add, then divide by 125.</div>
         <div class="feedback" aria-live="polite"></div>
       </div>
+    </div>
+  </section>
 
-      <div class="next">
-        <a href="video2.html"><small>← Previous level</small><b>Video 2 · Measuring with echoes</b></a>
-        <a class="right" href="interactive.html"><small>Keep going →</small><b>Interactive Lab</b></a>
-      </div>
+  <section class="tight">
+    <div class="wrap pager">
+      <a href="video2.html"><small>Previous level</small><b>Video 2 · Measuring with echoes</b></a>
+      <a class="r" href="interactive.html"><small>Keep going</small><b>The Interactive Lab</b></a>
     </div>
   </section>
 
 </main>
+<script src="scenes.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

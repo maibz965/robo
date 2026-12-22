@@ -4,154 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interactive Lab · Can a Robot Know Anything?</title>
-<meta name="theme-color" content="#1A1714">
+<meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="subnav">
+  <div class="wrap">
+    <span class="title">Interactive Lab</span>
+    <nav aria-label="Lab sections">
+      <a href="#quiz" class="on">Spot the Sensor</a>
+      <a href="#echo">Echo &amp; noise</a>
+      <a href="#fusion">Sensor fusion</a>
+    </nav>
+  </div>
+</div>
 <main id="main">
 
-  <div class="wrap page-head">
-    <div class="crumbs"><a href="index.html">Home</a> / Interactive Lab</div>
-    <div class="head-row">
-      <div>
-        <div class="eyebrow">Hands-on · three experiments</div>
-        <h1>The <em>Interactive</em> Lab</h1>
-        <p class="lede">Guess the sensor, time an echo, and watch two imperfect sensors beat one. Each part matches one of the videos.</p>
-      </div>
-      <div class="bit" data-bit="2"></div>
-    </div>
-  </div>
-
-  <nav class="lab-nav" aria-label="Lab sections">
+  <section class="hero">
     <div class="wrap">
-      <a href="#quiz" class="on"><span class="n">01</span>Spot the Sensor</a>
-      <a href="#echo"><span class="n">02</span>Echo &amp; noise</a>
-      <a href="#fusion"><span class="n">03</span>Sensor fusion</a>
+      <h1>The Interactive Lab.</h1>
+      <p class="sub">Guess the sensor, time an echo, and watch two imperfect sensors beat one. Each experiment goes with one of the videos.</p>
     </div>
-  </nav>
+  </section>
 
-  <!-- 01 QUIZ -->
-  <section class="lab-section" id="quiz">
+  <!-- 1 · QUIZ -->
+  <section class="tight" id="quiz" data-level="1">
     <div class="wrap">
       <div class="lab-head">
-        <div>
-          <div class="k">01 · For everyone</div>
-          <h2>Spot the Sensor</h2>
-          <p>Read what the robot is doing and the signal it receives. Which sensor is doing the work? Use the <kbd>1</kbd>–<kbd>4</kbd> keys if you like.</p>
-        </div>
+        <p class="for">For everyone · goes with Video 1</p>
+        <h2>Spot the Sensor.</h2>
+        <p class="sub">Read what the robot is doing and the signal it receives. Which sensor is doing the work? You can use the <kbd>1</kbd>–<kbd>4</kbd> keys.</p>
       </div>
-      <div class="card quiz" id="quiz-card" aria-live="polite"></div>
-      <div class="card flat notice read">
-        <h3>What to notice</h3>
-        <p>Each question shows what the robot actually receives: a resistance, a signal, an echo time or a block of numbers. The robot never gets the light, sound or heat itself, only the electrical signal the <span class="term" data-term="sensor">sensor</span> converts it into. Some jobs, like finding a position, need more than one sensor working together. That is <span class="term" data-term="fusion">sensor fusion</span>, which you can try in part 3.</p>
+      <div class="quiz reveal" id="quiz-card" aria-live="polite"></div>
+      <div class="notice">
+        <div class="cols">
+          <div class="rule"><h4>The robot only gets signals</h4><p>Each question shows what the robot actually receives: a resistance, a spike, an echo time, or a grid of numbers. Never the light or sound itself.</p></div>
+          <div class="rule"><h4>Inside or outside</h4><p><span class="term" data-term="exteroceptive">Exteroceptive</span> sensors look at the world. <span class="term" data-term="proprioceptive">Proprioceptive</span> sensors measure the robot itself.</p></div>
+          <div class="rule"><h4>Some jobs need teamwork</h4><p>Finding a position takes several sensors working together. That’s <span class="term" data-term="fusion">sensor fusion</span>, experiment 3.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 ECHO -->
-  <section class="lab-section tight" id="echo" data-level="2">
+  <!-- 2 · ECHO -->
+  <section class="band-2" id="echo" data-level="2">
     <div class="wrap">
       <div class="lab-head">
-        <div>
-          <div class="k">02 · Goes with Video 2</div>
-          <h2>Echo &amp; noise simulator</h2>
-          <p>Bit pings the wall with an <span class="term" data-term="ultrasonic">ultrasonic</span> pulse and turns the echo time into a distance. Add noise and see why one reading is never enough.</p>
-        </div>
+        <p class="for">Goes with Video 2</p>
+        <h2>Echo &amp; noise.</h2>
+        <p class="sub">The robot pings the wall with an <span class="term" data-term="ultrasonic">ultrasonic</span> pulse and turns the echo time into a distance. Turn up the noise and watch the readings scatter.</p>
         <div class="btns">
-          <button class="btn primary" id="e-ping" type="button">Ping</button>
-          <button class="btn" id="e-auto" type="button" aria-pressed="false">Auto-ping</button>
+          <button class="btn" id="e-ping" type="button">Ping once</button>
+          <button class="btn dark" id="e-auto" type="button" aria-pressed="false">Auto-ping</button>
           <button class="btn ghost" id="e-clear" type="button">Clear</button>
         </div>
       </div>
-      <div class="sim">
-        <div class="stage">
-          <canvas id="echo-canvas" width="900" height="460" aria-label="Echo simulator: the robot, the wall and a chart of distance readings"></canvas>
-          <div class="legend">
-            <span><i style="background:var(--ink)"></i>True distance</span>
-            <span><i class="dot" style="background:var(--l2)"></i>Each reading</span>
-            <span><i style="background:var(--coral)"></i>Average of last N</span>
-          </div>
-        </div>
-        <div class="controls">
-          <div class="readouts">
-            <div><small>Echo time</small><b id="e-t">–</b></div>
-            <div><small>Last reading</small><b id="e-last" class="c-l2">–</b></div>
-            <div><small>Average</small><b id="e-avg" class="c-coral">–</b></div>
-            <div><small>Error of average</small><b id="e-err">–</b></div>
-          </div>
-          <div class="ctrl"><label for="e-d">Wall distance <output id="e-d-o">2.00 m</output></label><input type="range" id="e-d" min="0.3" max="4" step="0.05" value="2"></div>
-          <div class="ctrl"><label for="e-n">Noise <output id="e-n-o">±0.4 ms</output></label><input type="range" id="e-n" min="0" max="1.5" step="0.05" value="0.4"><small>Random wobble in the echo timing.</small></div>
-          <div class="ctrl"><label for="e-k">Average of last N <output id="e-k-o">5</output></label><input type="range" id="e-k" min="1" max="20" step="1" value="5"></div>
-          <div class="ctrl"><label for="e-temp">Air temperature <output id="e-temp-o">20 °C</output></label><input type="range" id="e-temp" min="0" max="40" step="1" value="20"><small>Bit always assumes 343 m/s (air at 20 °C). Change the temperature and see what averaging can’t fix.</small></div>
+      <div class="stage reveal">
+        <canvas id="echo-canvas" width="900" height="460" aria-label="Echo simulator: the robot, the wall and a chart of distance readings"></canvas>
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>True distance</span>
+          <span><i class="dot" style="background:var(--l2)"></i>Each reading</span>
+          <span><i style="background:var(--coral)"></i>Average of last N</span>
         </div>
       </div>
-      <div class="card flat notice read">
+      <div class="readouts">
+        <div><small>Echo time</small><b id="e-t">–</b></div>
+        <div><small>Last reading</small><b id="e-last" class="c-l2">–</b></div>
+        <div><small>Average</small><b id="e-avg" class="c-coral">–</b></div>
+        <div><small>Error of average</small><b id="e-err">–</b></div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="e-d">Wall distance <output id="e-d-o">2.00 m</output></label><input type="range" id="e-d" min="0.3" max="4" step="0.05" value="2"></div>
+        <div class="ctrl"><label for="e-n">Noise <output id="e-n-o">±0.4 ms</output></label><input type="range" id="e-n" min="0" max="1.5" step="0.05" value="0.4"><small>Random wobble in the echo timing.</small></div>
+        <div class="ctrl"><label for="e-k">Average of last N <output id="e-k-o">5</output></label><input type="range" id="e-k" min="1" max="20" step="1" value="5"></div>
+        <div class="ctrl"><label for="e-temp">Air temperature <output id="e-temp-o">20 °C</output></label><input type="range" id="e-temp" min="0" max="40" step="1" value="20"><small>The robot always assumes 343 m/s, which is air at 20 °C.</small></div>
+      </div>
+      <div class="notice">
         <h3>What to notice</h3>
-        <ul>
-          <li>Distance = speed × time ÷ 2, because the sound goes there <i>and back</i>.</li>
-          <li>With noise turned up, single readings scatter. The <span class="term" data-term="average">average</span> of several readings stays much closer to the truth.</li>
-          <li>Change the air temperature and the average settles on the <i>wrong</i> value. That is <span class="term" data-term="bias">bias</span>: averaging removes random noise, not a wrong assumption.</li>
-        </ul>
+        <div class="cols">
+          <div class="rule"><h4>There and back</h4><p>Distance = speed × time ÷ 2, because the sound travels to the wall and returns.</p></div>
+          <div class="rule"><h4>Averaging tames noise</h4><p>Single readings scatter. The <span class="term" data-term="average">average</span> of several stays much closer to the truth.</p></div>
+          <div class="rule"><h4>But not bias</h4><p>Change the temperature and the average settles on the wrong value. That’s <span class="term" data-term="bias">bias</span>: averaging can’t fix a wrong assumption.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 FUSION -->
-  <section class="lab-section" id="fusion" data-level="3">
+  <!-- 3 · FUSION -->
+  <section id="fusion" data-level="3">
     <div class="wrap">
       <div class="lab-head">
-        <div>
-          <div class="k">03 · Goes with Video 3</div>
-          <h2>Sensor fusion: IMU + GPS</h2>
-          <p>Bit drives a figure-of-eight. Its <span class="term" data-term="imu">IMU</span> is fast but slowly <span class="term" data-term="drift">drifts</span>. Its <span class="term" data-term="gps">GPS</span> never drifts but jumps around. Fuse them and get the best of both.</p>
-        </div>
+        <p class="for">Goes with Video 3</p>
+        <h2>Sensor fusion.</h2>
+        <p class="sub">A robot drives a figure of eight. Its <span class="term" data-term="imu">IMU</span> is smooth but slowly <span class="term" data-term="drift">drifts</span>. Its <span class="term" data-term="gps">GPS</span> never drifts but jumps around. Fused, they beat both.</p>
         <div class="btns">
-          <button class="btn" id="f-play" type="button">Pause</button>
+          <button class="btn dark" id="f-play" type="button">Pause</button>
           <button class="btn" id="f-tunnel" type="button">Drive into a tunnel</button>
           <button class="btn ghost" id="f-reset" type="button">Reset</button>
         </div>
       </div>
-      <div class="sim">
-        <div class="stage">
-          <canvas id="fusion-canvas" width="900" height="480" aria-label="Fusion demo: true path, IMU-only estimate, GPS readings and fused estimate"></canvas>
-          <div class="legend toggles" role="group" aria-label="Show or hide lines">
-            <button class="tog" type="button" data-show="truth" aria-pressed="true"><i style="background:var(--ink)"></i>True path</button>
-            <button class="tog" type="button" data-show="imu" aria-pressed="true"><i style="background:var(--l1)"></i>IMU only</button>
-            <button class="tog" type="button" data-show="gps" aria-pressed="true"><i style="background:var(--l2)"></i>GPS readings</button>
-            <button class="tog" type="button" data-show="fused" aria-pressed="true"><i style="background:var(--coral)"></i>Fused</button>
-          </div>
-        </div>
-        <div class="controls">
-          <div class="readouts">
-            <div><small>IMU error</small><b id="f-e-imu" class="c-l1">–</b></div>
-            <div><small>GPS error</small><b id="f-e-gps" class="c-l2">–</b></div>
-            <div><small>Fused error</small><b id="f-e-fus" class="c-coral">–</b></div>
-            <div><small>Trust in GPS (K)</small><b id="f-k">–</b></div>
-          </div>
-          <div class="ctrl"><label for="f-gn">GPS noise σ <output id="f-gn-o">1.5 m</output></label><input type="range" id="f-gn" min="0.2" max="3" step="0.1" value="1.5"></div>
-          <div class="ctrl"><label for="f-dr">IMU drift <output id="f-dr-o">medium</output></label><input type="range" id="f-dr" min="0" max="1" step="0.05" value="0.5"></div>
-          <div class="ctrl">
-            <label for="f-tr">Trust in GPS <output id="f-tr-o">auto</output></label>
-            <input type="range" id="f-tr" min="0" max="1" step="0.02" value="0.2" disabled>
-            <label style="justify-content:flex-start;gap:.5rem;margin:.4rem 0 0;font-weight:400"><input type="checkbox" id="f-auto" checked> Let a Kalman filter choose</label>
-            <small>0 = ignore GPS (IMU only), 1 = believe every GPS reading.</small>
-          </div>
+      <div class="stage reveal">
+        <canvas id="fusion-canvas" width="900" height="480" aria-label="Fusion demo: true path, IMU-only estimate, GPS readings and fused estimate"></canvas>
+        <div class="legend toggles" role="group" aria-label="Show or hide lines">
+          <button class="tog" type="button" data-show="truth" aria-pressed="true"><i style="background:var(--ink)"></i>True path</button>
+          <button class="tog" type="button" data-show="imu" aria-pressed="true"><i style="background:var(--l1)"></i>IMU only</button>
+          <button class="tog" type="button" data-show="gps" aria-pressed="true"><i style="background:var(--l2)"></i>GPS readings</button>
+          <button class="tog" type="button" data-show="fused" aria-pressed="true"><i style="background:var(--coral)"></i>Fused</button>
         </div>
       </div>
-      <div class="card flat notice read">
+      <div class="readouts">
+        <div><small>IMU error</small><b id="f-e-imu" class="c-l1">–</b></div>
+        <div><small>GPS error</small><b id="f-e-gps" class="c-l2">–</b></div>
+        <div><small>Fused error</small><b id="f-e-fus" class="c-coral">–</b></div>
+        <div><small>Trust in GPS (K)</small><b id="f-k">–</b></div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="f-gn">GPS noise σ <output id="f-gn-o">1.5 m</output></label><input type="range" id="f-gn" min="0.2" max="3" step="0.1" value="1.5"></div>
+        <div class="ctrl"><label for="f-dr">IMU drift <output id="f-dr-o">medium</output></label><input type="range" id="f-dr" min="0" max="1" step="0.05" value="0.5"></div>
+        <div class="ctrl">
+          <label for="f-tr">Trust in GPS <output id="f-tr-o">auto</output></label>
+          <input type="range" id="f-tr" min="0" max="1" step="0.02" value="0.2" disabled>
+          <label class="check"><input type="checkbox" id="f-auto" checked> Let a Kalman filter choose</label>
+          <small>0 ignores GPS, 1 believes every GPS reading.</small>
+        </div>
+      </div>
+      <div class="notice">
         <h3>What to notice</h3>
-        <ul>
-          <li>The yellow IMU-only line follows the shape well but wanders off over time. Small errors add up (<span class="term" data-term="deadreckoning">dead reckoning</span>). It is reset at the start of every lap so you can watch it drift again.</li>
-          <li>GPS dots never wander off, but each one is jumpy.</li>
-          <li>The fused line uses the fast IMU to move and the GPS to pull it back. Its error is lower than either sensor alone.</li>
-          <li>Untick the Kalman box and drag the trust slider. Too low and you drift with the IMU; too high and you jump with the GPS. A <span class="term" data-term="kalman">Kalman filter</span> finds the balance by itself from each sensor’s uncertainty, and it even learns how much the IMU is drifting so it can correct for it.</li>
-          <li>Drive into the tunnel: GPS is lost, so the fused estimate relies on the IMU and starts to drift, then snaps back when GPS returns.</li>
-        </ul>
+        <div class="cols">
+          <div class="rule"><h4>The IMU drifts</h4><p>The yellow line follows the shape but wanders off as small errors add up (<span class="term" data-term="deadreckoning">dead reckoning</span>). It resets each lap so you can watch it again.</p></div>
+          <div class="rule"><h4>GPS is jumpy</h4><p>Blue dots never wander away, but each one lands somewhere a little different.</p></div>
+          <div class="rule"><h4>Fusion wins</h4><p>The fused line moves with the IMU and is pulled back by GPS. A <span class="term" data-term="kalman">Kalman filter</span> balances them and even learns the IMU’s drift.</p></div>
+          <div class="rule"><h4>Try it</h4><p>Untick the Kalman box and drag the trust slider to either end. Then drive into the tunnel and watch the fused line drift until GPS returns.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
+<script src="scenes.js"></script>
 <script src="script.js"></script>
 <script src="quiz-data.js"></script>
 <script src="lab.js"></script>

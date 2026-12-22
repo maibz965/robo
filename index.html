@@ -4,159 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Can a Robot Know Anything? · Sensors outreach · CSC4702 Group 2</title>
-<meta name="claude:search" content="A robotics outreach website that explains robot sensors three times, for junior school, high school and undergraduate audiences. Visitors watch a three-part video series, take a Spot the Sensor quiz, and play with an ultrasonic echo simulator and an IMU plus GPS sensor fusion demo. Warm dark magazine look with serif headlines and a small robot mascot. A digital exhibit, learning hub or course project site.">
-
+<meta name="claude:search" content="A robotics outreach website that explains robot sensors three times, for junior school, high school and undergraduate audiences. Visitors watch a three-part video series, take a Spot the Sensor quiz, and play with an ultrasonic echo simulator and an IMU plus GPS sensor fusion demo. Deep blue, Kurzgesagt-like flat illustrations of a rover using its sensors, with gentle animation. A digital exhibit, learning hub or course project site.">
 <meta name="description" content="Robot sensors explained three times, for three audiences: junior school, high school and undergraduate.">
-<meta name="theme-color" content="#1A1714">
+<meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="main">
 
-  <!-- HERO -->
+  <!-- Hero: one question, then straight to the videos -->
   <section class="hero">
     <div class="wrap">
-      <div>
-        <div class="eyebrow">A sensor outreach project · CSC4702 Group 2</div>
-        <h1>Can a robot <em>know</em> anything?</h1>
-        <p class="lede">Everything a robot “knows” about the world crosses one narrow bridge: the <span class="term" data-term="sensor">sensor</span>. We explain that bridge three times, for three audiences, from playground intuition to probability.</p>
-        <div class="btns">
-          <a class="btn primary" href="gallery.html">Watch the series <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn" href="interactive.html">Play in the lab</a>
-        </div>
-        <div class="hero-meta">
-          <span><b>Course</b> CSC4702 Robotic System Development</span>
-          <span><b>Semester</b> I 2026/2027</span>
-          <span><b>Topic</b> Sensors, sensor fusion, localization</span>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div><div class="ring r2"></div>
-        <div class="bit" data-bit="1"></div>
-        <span class="tag" style="left:-4%;top:14%">light → <b>1.2 kΩ</b></span>
-        <span class="tag" style="right:-6%;top:40%">echo → <b>24 ms</b></span>
-        <span class="tag" style="left:2%;bottom:12%">tilt → <b>12°</b></span>
-      </div>
+      <p class="kicker">Robot sensors, explained three ways</p>
+      <h1>Can a robot know anything?</h1>
+      <p class="sub">Everything a robot knows about the world arrives through its <span class="term" data-term="sensor">sensors</span>. We explain how, three times, for three audiences.</p>
+      <div class="btns" style="justify-content:center;margin-top:1.75rem"><a class="btn" href="#videos">Watch the series</a><a class="btn ghost" href="interactive.html">Try the lab</a></div>
     </div>
+    <div class="hero-scene" data-scene="hero"></div>
   </section>
 
-  <!-- OVERVIEW / BRIDGE -->
-  <section class="tight">
+  <section class="tight band-2" id="videos">
     <div class="wrap">
-      <div class="eyebrow">Overview</div>
-      <div class="split">
-        <div>
-          <h2>A measurement is not the <em>truth</em>.</h2>
-          <p class="lede">A sensor maps something in the environment to a number by converting one form of energy into another. This is called <span class="term" data-term="transduction">transduction</span>. The robot never gets the light, sound or heat itself. It only gets the signal, and every signal has a little <span class="term" data-term="noise">noise</span> in it.</p>
-        </div>
-        <blockquote class="pull">“The robot only ever gets the electricity, never the real thing.”</blockquote>
+      <div class="head center"><h2>Pick your level.</h2><p class="sub" style="max-width:30em;margin:.6rem auto 0">Same topic, three depths. Start anywhere.</p></div>
+      <div class="tiles">
+        <a class="tile reveal" href="video1.html" data-level="1">
+          <div class="art" data-art="1"></div>
+          <div class="body">
+            <span class="who">Junior school · ages 13–15</span>
+            <h3>Can robots really see?</h3>
+            <p>What a sensor is, and why a robot only ever gets electricity, never the light itself.</p>
+            <div class="foot"><span class="len" data-dur-src="assets/video1.mp4">3–5 min</span><span class="more">Watch</span></div>
+          </div>
+        </a>
+        <a class="tile reveal d1" href="video2.html" data-level="2">
+          <div class="art" data-art="2"></div>
+          <div class="body">
+            <span class="who">High school · pre-university</span>
+            <h3>Measuring with echoes</h3>
+            <p>Turn an echo time into a distance, and learn why robots average noisy readings.</p>
+            <div class="foot"><span class="len" data-dur-src="assets/video2.mp4">3–5 min</span><span class="more">Watch</span></div>
+          </div>
+        </a>
+        <a class="tile reveal d2" href="video3.html" data-level="3">
+          <div class="art" data-art="3"></div>
+          <div class="body">
+            <span class="who">Undergraduate · professional</span>
+            <h3>Does the robot feel anything?</h3>
+            <p>Uncertainty, sensor fusion with Kalman filters, and the hard problem of consciousness.</p>
+            <div class="foot"><span class="len" data-dur-src="assets/video3.mp4">3–5 min</span><span class="more">Watch</span></div>
+          </div>
+        </a>
       </div>
+      <div class="links"><a class="more" href="gallery.html">Compare all three videos</a></div>
+    </div>
+  </section>
 
-      <div class="bridge reveal">
-        <div class="step">
-          <div class="k">01 · The world</div>
-          <h3>Energy</h3>
-          <p>Light from a torch, the echo of a clap, the heat of a motor.</p>
-          <div class="readout">☀ light intensity rises</div>
-        </div>
-        <div class="arrow" aria-hidden="true">→</div>
-        <div class="step mid">
-          <div class="k">02 · The bridge</div>
-          <h3>Sensor</h3>
-          <p>A <span class="term" data-term="photoresistor">photoresistor</span> lowers its resistance as more light hits it.</p>
-          <div class="readout">4.7 kΩ → 1.2 kΩ</div>
-        </div>
-        <div class="arrow" aria-hidden="true">→</div>
-        <div class="step">
-          <div class="k">03 · The robot</div>
-          <h3>Signal</h3>
-          <p>Just a number. The robot has to decide what it means.</p>
-          <div class="readout">if (light &gt; 600) turn_left()</div>
-        </div>
+  <!-- The one big idea -->
+  <section class="band statement center">
+    <div class="wrap">
+      <h2>A robot never touches the world. It only reads numbers.</h2>
+      <p class="lead">A sensor converts one form of energy into another. This is called <span class="term" data-term="transduction">transduction</span>. <strong>The robot gets the signal, not the light, sound or heat, and every signal has a little noise in it.</strong></p>
+      <div class="panels">
+        <div class="p reveal"><div class="pic" data-pic="1"></div><div class="txt"><div class="big" style="color:var(--l1)">Light</div><h3>Energy from the world</h3><p>A torch shines on the robot’s left side.</p></div></div>
+        <div class="p reveal d1"><div class="pic" data-pic="2"></div><div class="txt"><div class="big" style="color:var(--l2)">4.7 → 1.2 kΩ</div><h3>The sensor converts it</h3><p>A <span class="term" data-term="photoresistor">photoresistor</span> lowers its resistance as more light hits it, so more current flows.</p></div></div>
+        <div class="p reveal d2"><div class="pic" data-pic="3"></div><div class="txt"><div class="big" style="color:var(--pink)">turn_left()</div><h3>The robot decides</h3><p>It only sees a number change, and has to work out what that means.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- THREE LEVELS -->
+  <!-- Lab -->
   <section>
     <div class="wrap">
-      <div class="eyebrow">One topic, three levels</div>
-      <h2>Follow Bit as the <em>questions</em> get harder.</h2>
-      <p class="lede">Each video takes the same idea one step further. Bit, our robot, picks up a new sensor at every level.</p>
-
-      <div class="grid g3" style="margin-top:2rem">
-        <a class="card level-card reveal" href="video1.html" data-level="1">
-          <div class="bit" data-bit="1"></div>
-          <span class="chip">Junior · ages 13–15</span>
-          <div class="num">01</div>
-          <p class="q">Can robots really see?</p>
-          <p class="who">Intuition, no maths. What a sensor is and what the robot actually gets.</p>
-          <span class="go">Watch Video 1 <span class="arr">→</span></span>
-        </a>
-        <a class="card level-card reveal" href="video2.html" data-level="2">
-          <div class="bit" data-bit="2"></div>
-          <span class="chip">High school</span>
-          <div class="num">02</div>
-          <p class="q">Measuring the world with echoes</p>
-          <p class="who">Applied reasoning. Distance from echo time, and why we average noisy readings.</p>
-          <span class="go">Watch Video 2 <span class="arr">→</span></span>
-        </a>
-        <a class="card level-card reveal" href="video3.html" data-level="3">
-          <div class="bit" data-bit="3"></div>
-          <span class="chip">Undergraduate</span>
-          <div class="num">03</div>
-          <p class="q">Does the robot feel anything?</p>
-          <p class="who">Formal view. Transduction, uncertainty, sensor fusion, and the hard problem.</p>
-          <span class="go">Watch Video 3 <span class="arr">→</span></span>
-        </a>
+      <div class="head center">
+        <h2>Try the maths yourself.</h2>
+        <p class="sub" style="max-width:32em;margin:0 auto">Three small experiments in the Interactive Lab, one for each video.</p>
       </div>
-      <div class="progress-line" aria-hidden="true">
-        <span>Intuition</span><i></i><span>Applied reasoning</span><i></i><span>Formal explanation</span>
+      <div class="feat">
+        <a href="interactive.html#quiz" class="reveal" data-lab="quiz">
+          <h3>Spot the Sensor</h3>
+          <p>13 real robot jobs. Can you tell which sensor is doing the work?</p>
+          <span class="more">Play the quiz</span>
+        </a>
+        <a href="interactive.html#echo" class="reveal d1" data-lab="echo">
+          <h3>Echo &amp; noise</h3>
+          <p>Ping a wall, add noise, and see why one reading is never enough.</p>
+          <span class="more">Open the simulator</span>
+        </a>
+        <a href="interactive.html#fusion" class="reveal d2" data-lab="fusion">
+          <h3>Sensor fusion</h3>
+          <p>Combine a drifting IMU with jumpy GPS and beat both.</p>
+          <span class="more">Open the demo</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- OBJECTIVES -->
-  <section class="tight">
-    <div class="wrap split">
-      <div>
-        <div class="eyebrow">Objectives</div>
-        <h2>What you will take away</h2>
-        <ol class="numbered reveal">
-          <li><b>What a sensor is</b> and how transduction turns energy into a signal.</li>
-          <li><b>Why a measurement is not the truth:</b> noise, and how averaging helps.</li>
-          <li><b>How combining sensors</b> (sensor fusion) gives a better estimate than any one alone.</li>
-        </ol>
-      </div>
-      <aside class="card flat reveal">
-        <h3>Try it yourself</h3>
-        <p class="mute">The Interactive Lab has three hands-on parts:</p>
-        <ul>
-          <li>Spot the Sensor quiz</li>
-          <li>Echo &amp; noise simulator</li>
-          <li>Sensor fusion demo</li>
-        </ul>
-        <a class="btn primary small" href="interactive.html">Open the lab <span class="arr">→</span></a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- TEAM -->
-  <section class="tight">
+  <!-- Objectives -->
+  <section class="band-2">
     <div class="wrap">
-      <div class="eyebrow">The team · Group 2</div>
-      <h2>Made by</h2>
-      <div class="team" style="margin-top:1.5rem">
-        <div class="member"><span class="av">1</span><div><b>[Member 1]</b><small>[Matric no. · role]</small></div></div>
-        <div class="member"><span class="av">2</span><div><b>[Member 2]</b><small>[Matric no. · role]</small></div></div>
-        <div class="member"><span class="av">3</span><div><b>[Member 3]</b><small>[Matric no. · role]</small></div></div>
-        <div class="member"><span class="av">4</span><div><b>[Member 4]</b><small>[Matric no. · role]</small></div></div>
-        <div class="member"><span class="av">5</span><div><b>[Member 5]</b><small>[Matric no. · role]</small></div></div>
+      <div class="head"><h2>What you’ll take away.</h2></div>
+      <div class="cols icon-cols">
+        <div class="rule reveal" data-icon="sensor"><h3>What a sensor is</h3><p>How transduction turns energy from the world into a signal a robot can use.</p></div>
+        <div class="rule reveal d1" data-icon="noise"><h3>Why a measurement isn’t the truth</h3><p>Every reading is a little noisy. Repeating and averaging gets closer.</p></div>
+        <div class="rule reveal d2" data-icon="fusion"><h3>Why two sensors beat one</h3><p>Sensor fusion combines imperfect sensors into a better estimate than either alone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section>
+    <div class="wrap">
+      <h2>Made by Group 2.</h2>
+      <p class="sub" style="margin-top:.6rem">CSC4702 Robotic System Development · Semester I 2026/2027</p>
+      <div class="team">
+        <div><b class="todo">[Member 1]</b><span>[Matric no. · role]</span></div>
+        <div><b class="todo">[Member 2]</b><span>[Matric no. · role]</span></div>
+        <div><b class="todo">[Member 3]</b><span>[Matric no. · role]</span></div>
+        <div><b class="todo">[Member 4]</b><span>[Matric no. · role]</span></div>
+        <div><b class="todo">[Member 5]</b><span>[Matric no. · role]</span></div>
       </div>
     </div>
   </section>
 
 </main>
+<script src="scenes.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

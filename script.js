@@ -1,105 +1,51 @@
+document.documentElement.classList.remove('no-js');
 /* =========================================================
    Shared script for every page.
    Plain JavaScript, no libraries, works from file:// offline.
    ========================================================= */
-document.documentElement.classList.remove('no-js');
 
 /* ---------- Navigation + footer ---------- */
 (function () {
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const isVideo = /^video[123]\.html$/.test(here);
-  const links = [
-    ['index.html', 'Home'],
-    ['gallery.html', 'Videos'],
-    ['interactive.html', 'Interactive Lab'],
-    ['reflection.html', 'Reflection']
-  ];
-  const cur = (href) => (href === here || (href === 'gallery.html' && isVideo)) ? ' aria-current="page"' : '';
-  const nav = `
-  <a class="skip" href="#main">Skip to content</a>
+  const links = [['index.html', 'Home'], ['gallery.html', 'Videos'], ['interactive.html', 'Lab'], ['reflection.html', 'Reflection']];
+  const cur = h => (h === here || (h === 'gallery.html' && isVideo)) ? ' aria-current="page"' : '';
+  document.body.insertAdjacentHTML('afterbegin', `
   <header class="site-nav">
     <div class="wrap">
-      <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Can a Robot Know Anything?</a>
-      <button class="nav-btn menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <a class="brand" href="index.html">Can a Robot Know Anything?</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         ${links.map(([h, t]) => `<li><a href="${h}"${cur(h)}>${t}</a></li>`).join('')}
-        <li><button class="nav-btn" data-open-glossary type="button"><span aria-hidden="true">Aa</span> Glossary</button></li>
+        <li><button type="button" data-open-glossary>Glossary</button></li>
       </ul>
     </div>
-  </header>`;
-  document.body.insertAdjacentHTML('afterbegin', nav);
-
-  const foot = `
+  </header>`);
+  document.body.insertAdjacentHTML('beforeend', `
   <footer class="site-foot">
     <div class="wrap">
-      <div>
-        <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Can a Robot Know Anything?</a>
-        <p style="margin:.8rem 0 0">CSC4702 Robotic System Development · Semester I 2026/2027 · Group 2</p>
-      </div>
-      <nav aria-label="Footer">
-        ${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}
-        <a href="video1.html">Video 1</a><a href="video2.html">Video 2</a><a href="video3.html">Video 3</a>
-      </nav>
+      <span>CSC4702 Robotic System Development · Semester I 2026/2027 · Group 2</span>
+      <nav aria-label="Footer">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="video1.html">Video 1</a><a href="video2.html">Video 2</a><a href="video3.html">Video 3</a></nav>
     </div>
-  </footer>`;
-  document.body.insertAdjacentHTML('beforeend', foot);
-
-  const toggle = document.querySelector('.menu-toggle');
-  const list = document.getElementById('nav-links');
-  toggle.addEventListener('click', () => {
-    const open = list.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-    toggle.textContent = open ? 'Close' : 'Menu';
-  });
+  </footer>`);
+  const t = document.querySelector('.menu-toggle'), l = document.getElementById('nav-links');
+  t.addEventListener('click', () => { const o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Close' : 'Menu'; });
 })();
 
-/* ---------- "Bit", the mascot robot ----------
-   The same robot appears on every page and gains parts as the level rises:
-   1 = light sensor on its antenna, 2 = ultrasonic "eyes", 3 = LiDAR + fusion graph. */
-function bitSVG(level) {
-  level = +level || 1;
-  const C = { 1: '#FFC24B', 2: '#5CC8B8', 3: '#B79CFF', 0: '#FF6B4A' }[level] || '#FF6B4A';
-  const cream = '#F3EDE2', dark = '#1A1714', mid = '#2E2822';
-  let top, eyes, chest, extra = '';
-  if (level === 3) {
-    top = `<rect x="78" y="22" width="44" height="16" rx="6" fill="${mid}" stroke="${C}" stroke-width="2.5"/>
-           <g class="spin"><line x1="100" y1="30" x2="100" y2="6" stroke="${C}" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
-           <rect x="94" y="36" width="12" height="6" fill="${mid}"/>`;
-    eyes = `<g class="blink"><rect x="70" y="78" width="24" height="9" rx="4.5" fill="${C}"/><rect x="106" y="78" width="24" height="9" rx="4.5" fill="${C}"/></g>
-            <path d="M66 106 C80 106 86 92 100 92 C114 92 120 106 134 106" fill="none" stroke="${C}" stroke-width="2" opacity=".55"/>`;
-    chest = `<rect x="80" y="154" width="40" height="26" rx="6" fill="${dark}"/>
-             <polyline points="84,174 92,166 99,170 107,160 116,163" fill="none" stroke="${C}" stroke-width="2" stroke-linejoin="round"/>`;
-  } else if (level === 2) {
-    top = `<line x1="100" y1="40" x2="100" y2="22" stroke="${cream}" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="18" r="6" fill="${C}"/>`;
-    eyes = `<g><circle cx="80" cy="85" r="15" fill="${mid}" stroke="${C}" stroke-width="3"/><circle cx="80" cy="85" r="8" fill="none" stroke="${C}" stroke-width="1.5" stroke-dasharray="2 2.5"/>
-            <circle cx="120" cy="85" r="15" fill="${mid}" stroke="${C}" stroke-width="3"/><circle cx="120" cy="85" r="8" fill="none" stroke="${C}" stroke-width="1.5" stroke-dasharray="2 2.5"/></g>`;
-    chest = `<rect x="76" y="156" width="48" height="22" rx="6" fill="${dark}"/><text x="100" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${C}">4.1 m</text>`;
-    extra = `<g fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round">
-               <path class="wave" d="M168 70 Q178 85 168 100"/><path class="wave w2" d="M176 62 Q190 85 176 108"/><path class="wave w3" d="M184 54 Q202 85 184 116"/></g>`;
-  } else {
-    top = `<line x1="100" y1="40" x2="100" y2="24" stroke="${cream}" stroke-width="4" stroke-linecap="round"/>
-           <circle class="glow" cx="100" cy="16" r="15" fill="${C}" opacity=".25"/><circle cx="100" cy="16" r="8" fill="${C}"/>`;
-    eyes = `<g class="blink"><circle cx="82" cy="84" r="11" fill="${C}"/><circle cx="118" cy="84" r="11" fill="${C}"/>
-            <circle cx="86" cy="80" r="3.5" fill="${cream}"/><circle cx="122" cy="80" r="3.5" fill="${cream}"/></g>
-            <path d="M90 101 Q100 108 110 101" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round"/>`;
-    chest = `<circle cx="100" cy="167" r="11" fill="${C}"/><circle cx="100" cy="167" r="4.5" fill="${cream}"/>`;
-    extra = `<circle cx="64" cy="102" r="5" fill="#FF6B4A" opacity=".45"/><circle cx="136" cy="102" r="5" fill="#FF6B4A" opacity=".45"/>`;
-  }
-  return `<svg viewBox="0 0 200 220" role="img" aria-label="Bit the robot, level ${level}">
-    <ellipse cx="100" cy="212" rx="56" ry="6" fill="#000" opacity=".35"/>
-    ${top}
-    <rect x="30" y="70" width="12" height="30" rx="5" fill="${C}"/><rect x="158" y="70" width="12" height="30" rx="5" fill="${C}"/>
-    <rect x="38" y="40" width="124" height="92" rx="30" fill="${cream}"/>
-    <rect x="52" y="56" width="96" height="60" rx="20" fill="${dark}"/>
-    ${eyes}
-    <rect x="90" y="130" width="20" height="10" fill="#CFC4B3"/>
-    <path d="M58 152 L40 180" stroke="${cream}" stroke-width="11" stroke-linecap="round"/>
-    <path d="M142 152 L160 180" stroke="${cream}" stroke-width="11" stroke-linecap="round"/>
-    <rect x="56" y="138" width="88" height="64" rx="24" fill="${cream}"/>
-    ${chest}${extra}
-  </svg>`;
-}
-document.querySelectorAll('.bit').forEach(el => { el.innerHTML = bitSVG(el.dataset.bit || el.closest('[data-level]')?.dataset.level || 0); });
+/* ---------- Illustrations (drawn in scenes.js) ---------- */
+document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = art(+el.dataset.art); });
+document.querySelectorAll('[data-scene="hero"]').forEach(el => { el.innerHTML = heroScene(); });
+document.querySelectorAll('[data-pic]').forEach(el => { el.innerHTML = chainPic(+el.dataset.pic); });
+document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); });
+document.querySelectorAll('[data-lab]').forEach(el => { el.insertAdjacentHTML('afterbegin', labPic(el.dataset.lab)); });
+
+/* ---------- Scroll reveal ---------- */
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(e => io.observe(e));
+})();
 
 /* ---------- Glossary ---------- */
 const GLOSSARY = {
@@ -186,14 +132,6 @@ const GLOSSARY = {
     dr.querySelectorAll('[data-k]').forEach(d => { d.hidden = q && !d.textContent.toLowerCase().includes(q); });
   });
   dr.querySelector('.langs input').addEventListener('change', e => dr.querySelectorAll('.bmterm').forEach(s => s.hidden = !e.target.checked));
-})();
-
-/* ---------- Scroll reveal ---------- */
-(function () {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(e => io.observe(e));
 })();
 
 /* ---------- Video pages: show a "coming soon" poster until the MP4 exists ---------- */

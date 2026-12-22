@@ -4,86 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Video Gallery · Can a Robot Know Anything?</title>
-<meta name="theme-color" content="#1A1714">
+<meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="main">
 
-  <div class="wrap page-head">
-    <div class="crumbs"><a href="index.html">Home</a> / Video Gallery</div>
-    <div class="eyebrow">The series · 3 videos · 3–5 min each</div>
-    <h1>One topic, told <em>three</em> ways.</h1>
-    <p class="lede">Each video explains robot sensors for a different audience. Start with Video 1 for the big idea, or jump straight to your level.</p>
-  </div>
-
-  <section class="tight">
-    <div class="wrap grid g3">
-
-      <a class="card vcard reveal" href="video1.html" data-level="1">
-        <div class="thumb">
-          <span class="dur" data-dur-src="assets/video1.mp4">…</span>
-          <span class="big">1</span><div class="bit" data-bit="1"></div>
-          <span class="play" aria-hidden="true">▶</span>
-        </div>
-        <div class="body">
-          <span class="chip">Junior school</span>
-          <h3>Can robots really see?</h3>
-          <p>Robots don’t see or hear like we do. Sensors turn light, sound and heat into electricity, and that is all the robot ever gets.</p>
-          <dl><dt>Audience</dt><dd>Ages 13–15, no maths needed</dd><dt>Big idea</dt><dd>What a sensor is</dd><dt>Demo</dt><dd>Light sensor and a torch</dd></dl>
-        </div>
-      </a>
-
-      <a class="card vcard reveal" href="video2.html" data-level="2">
-        <div class="thumb">
-          <span class="dur" data-dur-src="assets/video2.mp4">…</span>
-          <span class="big">2</span><div class="bit" data-bit="2"></div>
-          <span class="play" aria-hidden="true">▶</span>
-        </div>
-        <div class="body">
-          <span class="chip">High school</span>
-          <h3>Measuring the world with echoes</h3>
-          <p>An ultrasonic sensor times an echo to find distance. Every reading wobbles, so robots repeat and average.</p>
-          <dl><dt>Audience</dt><dd>High school / pre-university</dd><dt>Big idea</dt><dd>distance = speed × time ÷ 2</dd><dt>Demo</dt><dd>Sound echo and averaging</dd></dl>
-        </div>
-      </a>
-
-      <a class="card vcard reveal" href="video3.html" data-level="3">
-        <div class="thumb">
-          <span class="dur" data-dur-src="assets/video3.mp4">…</span>
-          <span class="big">3</span><div class="bit" data-bit="3"></div>
-          <span class="play" aria-hidden="true">▶</span>
-        </div>
-        <div class="body">
-          <span class="chip">Undergraduate</span>
-          <h3>Does the robot feel anything?</h3>
-          <p>Transduction from start to finish, uncertainty, and fusing sensors with Kalman and particle filters. Plus the hard problem of consciousness.</p>
-          <dl><dt>Audience</dt><dd>Undergraduate / professional</dd><dt>Big idea</dt><dd>Fusion beats any single sensor</dd><dt>Demo</dt><dd>Noise models, fusion visual</dd></dl>
-        </div>
-      </a>
-
+  <section class="hero">
+    <div class="wrap">
+      <h1>Which video is right for you?</h1>
+      <p class="sub">One topic, robot sensors, told three times. Each video goes one step deeper than the last.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="wrap">
-      <div class="eyebrow">How the levels build</div>
-      <h2>Same robot, same <em>question</em>, deeper answers.</h2>
-      <div class="ladder reveal" style="margin-top:1.75rem">
-        <div data-level="1"><span class="k">Video 1 · Intuition</span>
-          <p>“The robot only gets electricity.” A photoresistor lets more current through when light hits it.</p>
-          <div class="row"><span>Maths</span><b>None</b></div></div>
-        <div data-level="2"><span class="k">Video 2 · Applied reasoning</span>
-          <p>Echo time becomes distance. Readings are noisy, so we take several and average them.</p>
-          <div class="row"><span>Maths</span><b>d = v·t / 2</b></div></div>
-        <div data-level="3"><span class="k">Video 3 · Formal explanation</span>
-          <p>Model each sensor’s uncertainty, then fuse them into one better estimate of the robot’s state.</p>
-          <div class="row"><span>Maths</span><b>Kalman, σ², weighting</b></div></div>
+    <div class="wrap compare">
+      <div class="col reveal" data-level="1">
+        <div class="art" data-art="1"></div>
+        <h3>Can robots really see?</h3>
+        <div class="who">Video 1 · Junior school</div>
+        <div><span class="k">Audience</span><span class="v">Ages 13–15</span></div>
+        <div><span class="k">Big idea</span><span class="v">A sensor turns light, sound or heat into electricity</span></div>
+        <div><span class="k">Maths</span><span class="v big">None</span></div>
+        <div><span class="k">Demo</span><span class="v">A torch and a light sensor</span></div>
+        <div><span class="k">Builds towards</span><span class="v">Intuition</span></div>
+        <div><span class="k">Length</span><span class="v" data-dur-src="assets/video1.mp4">3–5 min</span></div>
+        <div class="go"><a class="btn" href="video1.html">Watch Video 1</a></div>
+      </div>
+      <div class="col reveal d1" data-level="2">
+        <div class="art" data-art="2"></div>
+        <h3>Measuring with echoes</h3>
+        <div class="who">Video 2 · High school</div>
+        <div><span class="k">Audience</span><span class="v">High school / pre-university</span></div>
+        <div><span class="k">Big idea</span><span class="v">Echo time becomes distance; readings are noisy</span></div>
+        <div><span class="k">Maths</span><span class="v big">d = v × t ÷ 2</span></div>
+        <div><span class="k">Demo</span><span class="v">Ultrasonic echo and averaging</span></div>
+        <div><span class="k">Builds towards</span><span class="v">Applied reasoning</span></div>
+        <div><span class="k">Length</span><span class="v" data-dur-src="assets/video2.mp4">3–5 min</span></div>
+        <div class="go"><a class="btn" href="video2.html">Watch Video 2</a></div>
+      </div>
+      <div class="col reveal d2" data-level="3">
+        <div class="art" data-art="3"></div>
+        <h3>Does the robot feel anything?</h3>
+        <div class="who">Video 3 · Undergraduate</div>
+        <div><span class="k">Audience</span><span class="v">Undergraduate / professional</span></div>
+        <div><span class="k">Big idea</span><span class="v">Fusing uncertain sensors beats any one alone</span></div>
+        <div><span class="k">Maths</span><span class="v big">Kalman, σ²</span></div>
+        <div><span class="k">Demo</span><span class="v">Noise models and a fusion visual</span></div>
+        <div><span class="k">Builds towards</span><span class="v">Formal explanation</span></div>
+        <div><span class="k">Length</span><span class="v" data-dur-src="assets/video3.mp4">3–5 min</span></div>
+        <div class="go"><a class="btn" href="video3.html">Watch Video 3</a></div>
       </div>
     </div>
   </section>
 
 </main>
+<script src="scenes.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -32,10 +32,10 @@ function whenVisible(el, onChange) {
 
 /* ---------- Lab sub-nav highlight ---------- */
 (function () {
-  const links = [...document.querySelectorAll('.lab-nav a')];
+  const links = [...document.querySelectorAll('.subnav nav a')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const on = () => {
-    const y = window.scrollY + 180; let idx = 0;
+    const y = window.scrollY + 160; let idx = 0;
     secs.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
     links.forEach((a, i) => a.classList.toggle('on', i === idx));
   };
@@ -65,7 +65,7 @@ function whenVisible(el, onChange) {
       <div class="top"><span>Question ${i + 1} of ${order.length}</span><span>Score ${score}</span></div>
       ${bar()}
       <h3>${esc(q.t)}</h3>
-      <div class="signal"><span class="lab">Robot<br>receives</span><code>${esc(q.r)}</code></div>
+      <div class="signal"><span class="lab">The robot receives</span><code>${esc(q.r)}</code></div>
       <div class="opts">${opts.map((o, k) => `<button class="opt" type="button" data-v="${esc(o)}"><span class="key">${k + 1}</span>${esc(o)}</button>`).join('')}</div>
       <div class="feedback" aria-live="polite"></div>
       <div class="after" hidden><span class="src">${q.s ? 'Source: ' + esc(q.s) : ''}</span><button class="btn primary small" type="button" id="q-next">${i + 1 < order.length ? 'Next question' : 'See my score'} <span class="arr">→</span></button></div>`;
@@ -193,27 +193,25 @@ function whenVisible(el, onChange) {
     const gy = 150;
     ctx.strokeStyle = COL.line2; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(30, gy); ctx.lineTo(W - 20, gy); ctx.stroke();
-    ctx.font = '500 12px "JetBrains Mono", monospace'; ctx.fillStyle = COL.mute; ctx.textAlign = 'center';
-    ctx.font = `500 ${W < 700 ? 15 : 12}px "JetBrains Mono", monospace`;
+    ctx.font = '500 12px Inter, sans-serif'; ctx.fillStyle = COL.mute; ctx.textAlign = 'center';
+    ctx.font = `500 ${W < 700 ? 15 : 12}px Inter, sans-serif`;
     for (let m = 0; m <= 4; m++) { const x = xOf(m); ctx.fillRect(x, gy, 1, 6); ctx.fillText(m + (W < 700 ? '' : ' m'), x, gy + 22); }
-    // robot
-    ctx.save(); ctx.translate(70, gy);
-    ctx.fillStyle = COL.ink; roundRect(-34, -76, 64, 50, 14); ctx.fill();
-    ctx.fillStyle = COL.bg; roundRect(-27, -68, 50, 34, 9); ctx.fill();
-    ctx.fillStyle = COL.l2; ctx.beginPath(); ctx.arc(-11, -51, 7, 0, 7); ctx.arc(9, -51, 7, 0, 7); ctx.fill();
-    ctx.fillStyle = COL.ink; roundRect(-24, -22, 46, 22, 9); ctx.fill();
-    ctx.fillStyle = COL.l2; roundRect(30, -60, 14, 18, 4); ctx.fill();         // sensor
-    ctx.restore();
+    // sensor (same look as the Video 2 diagram)
+    ctx.fillStyle = COL.card; roundRect(40, gy - 82, 66, 72, 12); ctx.fill();
+    ctx.strokeStyle = COL.l2; ctx.lineWidth = 3;
+    [gy - 63, gy - 30].forEach(y => { ctx.beginPath(); ctx.arc(73, y, 12, 0, 7); ctx.stroke(); });
+    ctx.fillStyle = COL.mute; ctx.textAlign = 'center'; ctx.font = `500 ${W < 700 ? 15 : 13}px Inter, sans-serif`;
+    ctx.fillText('sensor', 73, gy - 92);
     // wall
     const wx = xOf(st.d);
     ctx.fillStyle = COL.card; ctx.fillRect(wx, 30, 26, gy - 30);
     ctx.strokeStyle = COL.coral; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(wx, 30); ctx.lineTo(wx, gy); ctx.stroke();
-    ctx.fillStyle = COL.ink; ctx.textAlign = wx > W - 120 ? 'right' : 'left'; ctx.font = `500 ${W < 700 ? 16 : 13}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = COL.ink; ctx.textAlign = wx > W - 120 ? 'right' : 'left'; ctx.font = `500 ${W < 700 ? 16 : 13}px Inter, sans-serif`;
     const lx = wx > W - 120 ? wx - 10 : wx + 34;
     ctx.fillText('wall', lx, 50);
     ctx.fillStyle = COL.mute; ctx.fillText(st.d.toFixed(2) + ' m', lx, 70);
     // pulse
-    const sx = 114, sy = gy - 51;
+    const sx = 112, sy = gy - 46;
     if (st.pulse) {
       const f = Math.min(1, (now - st.pulse.start) / st.pulse.dur);
       const out = f < .5, pos = out ? f * 2 : 2 - f * 2, x = sx + (wx - sx) * pos;
@@ -224,7 +222,7 @@ function whenVisible(el, onChange) {
         ctx.arc(xx - (out ? r : -r), sy, r, a0, a0 + 1.4); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = COL.mute; ctx.textAlign = 'center'; ctx.font = `500 ${W < 700 ? 15 : 13}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = COL.mute; ctx.textAlign = 'center'; ctx.font = `500 ${W < 700 ? 15 : 13}px Inter, sans-serif`;
       ctx.fillText(out ? 'pulse out →' : '← echo back', (sx + wx) / 2, 24);
     }
     // --- chart (bottom) ---
@@ -237,7 +235,7 @@ function whenVisible(el, onChange) {
     const yOf = v => cy1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * (cy1 - cy0);
     const xI = k => cx0 + 16 + (k / 39) * (cx1 - cx0 - 32);
     const sm = W < 700;
-    ctx.fillStyle = COL.mute; ctx.textAlign = 'right'; ctx.font = `500 ${sm ? 14 : 11}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = COL.mute; ctx.textAlign = 'right'; ctx.font = `500 ${sm ? 14 : 11}px Inter, sans-serif`;
     [lo, st.d, hi].forEach(v => ctx.fillText(v.toFixed(2), cx0 - 8, yOf(v) + 4));
     ctx.save(); ctx.translate(18, (cy0 + cy1) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('reading (m)', 0, 0); ctx.restore();
     // truth
@@ -362,7 +360,7 @@ function whenVisible(el, onChange) {
     for (let x = 0; x <= WX; x += 2) { ctx.globalAlpha = x % 10 ? .35 : .8; ctx.beginPath(); ctx.moveTo(x * sc, 0); ctx.lineTo(x * sc, H); ctx.stroke(); }
     for (let y = 0; y <= WY; y += 2) { ctx.globalAlpha = y % 10 ? .35 : .8; ctx.beginPath(); ctx.moveTo(0, H - y * sc); ctx.lineTo(W, H - y * sc); ctx.stroke(); }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = COL.mute; ctx.font = `500 ${11 * ctx.k}px "JetBrains Mono", monospace`; ctx.textAlign = 'left';
+    ctx.fillStyle = COL.mute; ctx.font = `500 ${11 * ctx.k}px Inter, sans-serif`; ctx.textAlign = 'left';
     ctx.fillText('2 m grid', 10, H - 10);
     // full planned route, faint
     if (show.truth) { const route = []; for (let t = 0; t <= LAP; t += .2) route.push(truePos(t)); line(route, COL.line2, 1, [3, 6]); }
