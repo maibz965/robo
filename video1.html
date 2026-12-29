@@ -20,22 +20,22 @@
   <div class="wrap vhead">
     <p class="who">Video 1 · Junior school · ages 13–15</p>
     <h1>Can robots really see?</h1>
-    <p class="sub" style="max-width:34em;margin:0 auto">Robots don’t see, hear or touch like you do. Here’s what they get instead.</p>
+    <p class="sub" style="max-width:34em;margin:0 auto">Robots don’t see, hear or touch like you do. They feel voltage instead.</p>
   </div>
 
   <div class="wrap">
     <div class="player">
-      <video src="assets/video1.mp4" controls preload="metadata" playsinline></video>
+      <video src="assets/videos/junior.mp4" poster="assets/images/poster-junior.jpg" controls preload="metadata" playsinline></video>
       <div class="soon">
         <div class="art" data-art="1"></div>
         <div class="msg">
           <h2>Video coming soon.</h2>
-          <p>We’re still editing this one. In the meantime, the diagram shows the big idea.</p>
-          <p class="hint">For the team: save the file as <code>assets/video1.mp4</code> and it will play here automatically.</p>
+          <p>The video file isn’t here yet.</p>
+          <p class="hint">For the team: save the file as <code>assets/videos/junior.mp4</code> and it will play here automatically.</p>
         </div>
       </div>
     </div>
-    <div class="vmeta"><span>Length <b data-duration>3–5 min</b></span><span>Level <b>Intuition, no maths</b></span><span>Sensor <b>Light (photoresistor)</b></span></div>
+    <div class="vmeta"><span>Level <b>Intuition, no maths</b></span><span>Sensor <b>Light (photoresistor)</b></span></div>
   </div>
 
   <section>
@@ -45,44 +45,96 @@
         <div class="ill reveal" data-pic="2" style="margin-top:2rem;aspect-ratio:5/4"></div>
       </div>
       <div class="prose">
-        <p>Robots have <span class="term" data-term="sensor">sensors</span>: small parts that turn light, sound or heat into electricity. <strong>The robot only ever gets that electricity, never the real thing.</strong></p>
-        <p>A <span class="term" data-term="photoresistor">photoresistor</span>, for example, lets more current through when more light hits it. So when you shine a torch at a robot, it doesn’t “see” the torch. It just notices a number going up.</p>
+        <p>Robots have <span class="term" data-term="sensor">sensors</span> instead of eyes and skin. A sensor turns something in the world, like light or heat, into electricity. <strong>The robot never gets the light itself, only a change in voltage.</strong></p>
+        <p>In a <span class="term" data-term="photoresistor">photoresistor</span>, the resistance drops when light shines on it, so the voltage changes. A <span class="term" data-term="thermistor">thermometer</span> does the same with temperature. The robot reads those changes to make decisions, like turning towards the light or backing up.</p>
       </div>
     </div>
     <div class="wrap">
       <div class="cols reveal" style="margin-top:clamp(2.5rem,5vw,4rem)">
-        <div class="rule"><h3>Sensors change energy</h3><p>Light, sound or heat goes in. Electricity comes out.</p></div>
-        <div class="rule"><h3>Robots get a signal</h3><p>Not the light itself, just a number that goes up or down.</p></div>
-        <div class="rule"><h3>Sensors can be fooled</h3><p>So robots sometimes make mistakes, just like people.</p></div>
+        <div class="rule"><h3>Sensors change energy</h3><p>Light or heat goes in. A change in voltage comes out.</p></div>
+        <div class="rule"><h3>Resistance is the trick</h3><p>More light, less resistance, a different voltage.</p></div>
+        <div class="rule"><h3>Voltage drives decisions</h3><p>The robot turns, stops or backs up based on those readings.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="tight">
+  <section class="tight" id="video-quiz">
     <div class="wrap">
-      <div class="challenge reveal" data-type="choice"
-           data-explain="The light sensor turns light into electricity. The robot only ever gets that electrical signal, never the light itself.">
-        <p class="label">Quick check</p>
-        <h2>You shine a torch at a robot. What does it actually receive?</h2>
-        <div class="opts">
-          <button class="opt" type="button"><span class="key">A</span>The light itself</button>
-          <button class="opt" type="button" data-correct><span class="key">B</span>An electrical signal that goes up</button>
-          <button class="opt" type="button"><span class="key">C</span>A picture of the torch</button>
-        </div>
-        <div class="feedback" aria-live="polite"></div>
+      <div class="lab-head">
+        <p class="for">Watched the video?</p>
+        <h2>Video 1 quiz.</h2>
+        <p class="sub">5 quick questions on what this video covers. You can use the <kbd>1</kbd>–<kbd>4</kbd> keys.</p>
       </div>
+      <div class="quiz reveal" id="quiz-card" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="tight">
     <div class="wrap pager">
       <a href="gallery.html"><small>Back to</small><b>All videos</b></a>
-      <a class="r" href="video2.html"><small>Next level</small><b>Video 2 · Measuring with echoes</b></a>
+      <a class="r" href="video2.html"><small>Next level</small><b>Video 2 · How far is the wall?</b></a>
     </div>
   </section>
 
 </main>
 <script src="scenes.js"></script>
 <script src="script.js"></script>
+<script>
+/* Quiz questions for this video. Edit freely: t = question, a = correct answer, o = wrong answers, e = explanation. */
+const QUIZ = [
+ {
+  "t": "What does a sensor give a robot?",
+  "a": "An electrical signal, like a change in voltage",
+  "o": [
+   "The real light or heat itself",
+   "A picture of what it sees",
+   "Nothing, robots just know"
+  ],
+  "e": "Sensors turn things like light and heat into electricity. The robot only ever gets that electrical signal, never the real thing."
+ },
+ {
+  "t": "You shine more light on a photoresistor. What happens to its resistance?",
+  "a": "It goes down",
+  "o": [
+   "It goes up",
+   "It stays the same",
+   "It turns off"
+  ],
+  "e": "More light means less resistance, so more current flows and the voltage changes. That change is what the robot reads."
+ },
+ {
+  "t": "Which of these detects temperature?",
+  "a": "A thermometer (temperature sensor)",
+  "o": [
+   "A photoresistor",
+   "A wheel",
+   "A light bulb"
+  ],
+  "e": "Thermometers and temperature sensors detect temperature, just like photoresistors detect light."
+ },
+ {
+  "t": "A robot turns towards a lamp. Which sensor helped it?",
+  "a": "A light sensor",
+  "o": [
+   "A temperature sensor",
+   "A microphone",
+   "A wheel counter"
+  ],
+  "e": "A light sensor notices where the light is brightest, so the robot can turn towards it."
+ },
+ {
+  "t": "Why do robots need sensors?",
+  "a": "To make decisions about the world around them",
+  "o": [
+   "To look cool",
+   "To charge their batteries",
+   "To make them heavier"
+  ],
+  "e": "Without sensors a robot can’t tell what is around it. Sensor readings help it decide to turn, stop or back up."
+ }
+];
+const QUIZ_NEXT = { href: "video2.html", label: "Next: Video 2" };
+</script>
+<script src="lab.js"></script>
 </body>
 </html>

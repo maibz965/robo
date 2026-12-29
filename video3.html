@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video 3 · Does the robot feel anything? · Undergraduate / Professional</title>
+<title>Video 3 · Where is Robo? · Undergraduate / Professional</title>
 <meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,43 +19,55 @@
 
   <div class="wrap vhead">
     <p class="who">Video 3 · Undergraduate · professional</p>
-    <h1>Does the robot feel anything?</h1>
-    <p class="sub" style="max-width:34em;margin:0 auto">Uncertainty, sensor fusion, and the question engineering can’t answer.</p>
+    <h1>Where is Robo?</h1>
+    <p class="sub" style="max-width:34em;margin:0 auto">Localization, uncertainty and sensor fusion: how a robot works out where it is when no sensor is perfect.</p>
   </div>
 
   <div class="wrap">
     <div class="player">
-      <video src="assets/video3.mp4" controls preload="metadata" playsinline></video>
+      <video src="assets/videos/undergraduate.mp4" poster="assets/images/poster-undergraduate.jpg" controls preload="metadata" playsinline></video>
       <div class="soon">
         <div class="art" data-art="3"></div>
         <div class="msg">
           <h2>Video coming soon.</h2>
-          <p>We’re still editing this one. The fusion demo in the lab shows the same idea.</p>
-          <p class="hint">For the team: save the file as <code>assets/video3.mp4</code> and it will play here automatically.</p>
+          <p>The video file isn’t here yet.</p>
+          <p class="hint">For the team: save the file as <code>assets/videos/undergraduate.mp4</code> and it will play here automatically.</p>
         </div>
       </div>
     </div>
-    <div class="vmeta"><span>Length <b data-duration>3–5 min</b></span><span>Level <b>Formal explanation</b></span><span>Sensor <b>IMU + GPS (fusion)</b></span></div>
+    <div class="vmeta"><span>Level <b>Formal explanation</b></span><span>Topic <b>Probabilistic localization</b></span></div>
   </div>
 
   <section>
     <div class="wrap cols-2">
       <div>
-        <h2>Two imperfect sensors beat one.</h2>
+        <h2>Robo is at 4 m ± σ.</h2>
         <div class="ill reveal" style="margin-top:2rem;padding:1rem" data-lab="fusion"></div>
       </div>
       <div class="prose">
-        <p>Every sensor has uncertainty. An <span class="term" data-term="imu">IMU</span> is fast but <span class="term" data-term="drift">drifts</span>. <span class="term" data-term="gps">GPS</span> doesn’t drift but is jumpy. <strong><span class="term" data-term="fusion">Sensor fusion</span> combines them into one estimate of the robot’s <span class="term" data-term="pose">pose</span> that is better than either alone</strong>, usually with <span class="term" data-term="kalman">Kalman</span> or <span class="term" data-term="particle">particle filters</span>.</p>
-        <div class="formula">x̂ = (x₁/σ₁² + x₂/σ₂²) ÷ (1/σ₁² + 1/σ₂²)<small>Weight each reading by how much you trust it: 1 ÷ its <span class="term" data-term="variance">variance</span>.</small></div>
-        <p>And yet: we can follow <span class="term" data-term="transduction">transduction</span> from spoon to bowl to air to electrical signal, and nothing in that chain explains why a clink <em>sounds like</em> anything. That’s the <span class="term" data-term="hardproblem">hard problem of consciousness</span> (Chalmers, 1995).</p>
+        <p><span class="term" data-term="proprioceptive">Proprioceptive</span> sensors like wheel encoders and the <span class="term" data-term="imu">IMU</span> measure the robot’s own motion. <span class="term" data-term="deadreckoning">Dead reckoning</span> adds those up, but small errors accumulate: <span class="term" data-term="drift">drift</span>. <span class="term" data-term="exteroceptive">Exteroceptive</span> sensors like ultrasonic, <span class="term" data-term="lidar">LiDAR</span>, cameras and <span class="term" data-term="gps">GPS</span> give absolute information, but each reading is noisy.</p>
+        <p>Measure the same wall 100 times and the readings scatter around the true value. So instead of “Robo is at 4 m”, we say <strong>“Robo is at 4 m ± σ”</strong>. That is probabilistic localization.</p>
+        <div class="formula">x̂ = (σ₂²·x₁ + σ₁²·x₂) ÷ (σ₁² + σ₂²)<small>Odometry says 4.0 m (σ = 1.0). The range sensor says 5.0 m (σ = 0.5). Fused: x̂ = 4.8 m, σ̂ ≈ 0.447 m.</small></div>
+        <p><strong>The fused estimate sits closer to the more reliable sensor, and is more certain than either one.</strong> A <span class="term" data-term="kalman">Kalman filter</span> repeats this predict-and-update step at every time step as Robo moves.</p>
       </div>
     </div>
     <div class="wrap">
       <div class="figures reveal">
-        <div><div class="n">3 + 3</div><p>An IMU has 3 accelerometers and 3 gyroscopes, sometimes 3 magnetometers too.</p></div>
-        <div><div class="n">1 / σ²</div><p>How much to trust a sensor. Less spread means more weight.</p></div>
-        <div><div class="n">1995</div><p>Chalmers names the hard problem: explaining the mechanism isn’t explaining experience.</p></div>
+        <div><div class="n">± σ</div><p>Every position is an estimate with an uncertainty. A small σ means a reliable sensor.</p></div>
+        <div><div class="n">4.8 m</div><p>Fusing odometry (4.0 m) with the range sensor (5.0 m) lands closer to the better sensor.</p></div>
+        <div><div class="n">0.447 m</div><p>The fused uncertainty: smaller than both sensors’ on their own.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tight" id="video-quiz">
+    <div class="wrap">
+      <div class="lab-head">
+        <p class="for">Watched the video?</p>
+        <h2>Video 3 quiz.</h2>
+        <p class="sub">7 quick questions on what this video covers. You can use the <kbd>1</kbd>–<kbd>4</kbd> keys.</p>
+      </div>
+      <div class="quiz reveal" id="quiz-card" aria-live="polite"></div>
     </div>
   </section>
 
@@ -81,7 +93,7 @@
 
   <section class="tight">
     <div class="wrap pager">
-      <a href="video2.html"><small>Previous level</small><b>Video 2 · Measuring with echoes</b></a>
+      <a href="video2.html"><small>Previous level</small><b>Video 2 · How far is the wall?</b></a>
       <a class="r" href="interactive.html"><small>Keep going</small><b>The Interactive Lab</b></a>
     </div>
   </section>
@@ -89,5 +101,82 @@
 </main>
 <script src="scenes.js"></script>
 <script src="script.js"></script>
+<script>
+/* Quiz questions for this video. Edit freely: t = question, a = correct answer, o = wrong answers, e = explanation. */
+const QUIZ = [
+ {
+  "t": "What do proprioceptive sensors measure?",
+  "a": "The robot’s own state, like its wheel turns and motion",
+  "o": [
+   "Objects around the robot",
+   "The weather outside",
+   "Other robots’ positions"
+  ],
+  "e": "Proprioceptive sensors such as wheel encoders and the IMU measure the robot itself. Exteroceptive sensors observe the environment."
+ },
+ {
+  "t": "What is the main problem with dead reckoning?",
+  "a": "Small errors accumulate over time (drift)",
+  "o": [
+   "It needs GPS to work",
+   "It can only measure temperature",
+   "It is too slow to use"
+  ],
+  "e": "Dead reckoning adds up each step, xₖ = xₖ₋₁ + v·Δt, so small errors pile up and the estimate drifts away from the true path."
+ },
+ {
+  "t": "Ultrasonic, LiDAR, camera and GPS readings are…",
+  "a": "Absolute, but each reading is noisy",
+  "o": [
+   "Perfect and noise-free",
+   "Relative, and they drift",
+   "Only useful indoors"
+  ],
+  "e": "Exteroceptive sensors give absolute information that doesn’t drift, but individual readings are noisy and can be sparse."
+ },
+ {
+  "t": "“Robo is at 4 m ± σ.” What does a small σ mean?",
+  "a": "The sensor is reliable",
+  "o": [
+   "Robo is close to the wall",
+   "The sensor is broken",
+   "Robo is moving fast"
+  ],
+  "e": "σ describes how spread out the readings are. A small σ means the readings cluster tightly: a reliable sensor."
+ },
+ {
+  "t": "Odometry says 4.0 m (σ = 1.0). The range sensor says 5.0 m (σ = 0.5). What is the fused estimate?",
+  "a": "4.8 m",
+  "o": [
+   "4.5 m",
+   "4.2 m",
+   "5.0 m"
+  ],
+  "e": "x̂ = (σ₂²·x₁ + σ₁²·x₂) ÷ (σ₁² + σ₂²) = (0.25×4 + 1×5) ÷ 1.25 = 4.8 m, closer to the more reliable range sensor."
+ },
+ {
+  "t": "The fused uncertainty is σ̂ ≈ 0.447 m. How does that compare with the two sensors?",
+  "a": "Smaller than both",
+  "o": [
+   "Bigger than both",
+   "Between the two",
+   "Equal to the odometry σ"
+  ],
+  "e": "Fusing two independent estimates always gives an uncertainty smaller than either one: 0.447 m vs 1.0 m and 0.5 m."
+ },
+ {
+  "t": "What does a Kalman filter do as the robot moves?",
+  "a": "Repeats predict and update at every time step",
+  "o": [
+   "Measures once at the start",
+   "Ignores the noisiest sensor",
+   "Only uses GPS"
+  ],
+  "e": "A Kalman filter predicts the new position from motion, then updates it with fresh measurements, fusing again at every time step."
+ }
+];
+const QUIZ_NEXT = { href: "interactive.html", label: "Try the Interactive Lab" };
+</script>
+<script src="lab.js"></script>
 </body>
 </html>

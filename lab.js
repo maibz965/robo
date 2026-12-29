@@ -32,7 +32,8 @@ function whenVisible(el, onChange) {
 
 /* ---------- Lab sub-nav highlight ---------- */
 (function () {
-  const links = [...document.querySelectorAll('.subnav nav a')];
+  const links = [...document.querySelectorAll('.subnav nav a')].filter(a => a.getAttribute('href').startsWith('#'));
+  if (!links.length) return;            // video pages link to other pages, nothing to highlight
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const on = () => {
     const y = window.scrollY + 160; let idx = 0;
@@ -65,7 +66,7 @@ function whenVisible(el, onChange) {
       <div class="top"><span>Question ${i + 1} of ${order.length}</span><span>Score ${score}</span></div>
       ${bar()}
       <h3>${esc(q.t)}</h3>
-      <div class="signal"><span class="lab">The robot receives</span><code>${esc(q.r)}</code></div>
+      ${q.r ? `<div class="signal"><span class="lab">The robot receives</span><code>${esc(q.r)}</code></div>` : ''}
       <div class="opts">${opts.map((o, k) => `<button class="opt" type="button" data-v="${esc(o)}"><span class="key">${k + 1}</span>${esc(o)}</button>`).join('')}</div>
       <div class="feedback" aria-live="polite"></div>
       <div class="after" hidden><span class="src">${q.s ? 'Source: ' + esc(q.s) : ''}</span><button class="btn primary small" type="button" id="q-next">${i + 1 < order.length ? 'Next question' : 'See my score'} <span class="arr">→</span></button></div>`;
@@ -83,7 +84,7 @@ function whenVisible(el, onChange) {
     log.push({ q, ok, picked: b.dataset.v });
     const fb = box.querySelector('.feedback');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
-    fb.innerHTML = `<b>${ok ? 'Correct!' : 'Not quite. It’s ' + esc(q.a) + '.'}</b> ${esc(q.e)}`;
+    fb.innerHTML = `<b>${ok ? 'Correct!' : 'Not quite. The answer: ' + esc(q.a) + '.'}</b> ${esc(q.e)}`;
     box.querySelector('.top span:last-child').textContent = 'Score ' + score;
     box.querySelector('.bar').outerHTML = bar().replace('class="cur"', '');
     const after = box.querySelector('.after'); after.hidden = false;
@@ -106,7 +107,7 @@ function whenVisible(el, onChange) {
         <p class="mute">${missed.length ? 'Tap a question to see the explanation.' : 'You got every one right.'}</p>
         <div class="btns" style="justify-content:center;margin-top:1rem">
           <button class="btn primary" type="button" id="q-again">Play again</button>
-          <a class="btn" href="#echo">Next: echo simulator <span class="arr">→</span></a>
+          ${typeof QUIZ_NEXT !== 'undefined' ? `<a class="btn" href="${QUIZ_NEXT.href}">${QUIZ_NEXT.label} <span class="arr">→</span></a>` : '<a class="btn" href="#echo">Next: echo simulator <span class="arr">→</span></a>'}
         </div>
         ${missed.length ? `<div class="review">${missed.map(l => `<details><summary>${esc(l.q.t)}</summary><p>You chose <b>${esc(l.picked)}</b>. Answer: <b>${esc(l.q.a)}</b>. ${esc(l.q.e)}</p></details>`).join('')}</div>` : ''}
       </div>`;

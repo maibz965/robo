@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video 2 · Measuring the world with echoes · High School / Pre-university</title>
+<title>Video 2 · How far is the wall? · High School / Pre-university</title>
 <meta name="theme-color" content="#13163b">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,23 +19,23 @@
 
   <div class="wrap vhead">
     <p class="who">Video 2 · High school · pre-university</p>
-    <h1>Measuring with echoes.</h1>
+    <h1>How far is the wall?</h1>
     <p class="sub" style="max-width:34em;margin:0 auto">How a robot turns the time of an echo into a distance, and why one reading is never enough.</p>
   </div>
 
   <div class="wrap">
     <div class="player">
-      <video src="assets/video2.mp4" controls preload="metadata" playsinline></video>
+      <video src="assets/videos/highschool.mp4" poster="assets/images/poster-highschool.jpg" controls preload="metadata" playsinline></video>
       <div class="soon">
         <div class="art" data-art="2"></div>
         <div class="msg">
           <h2>Video coming soon.</h2>
-          <p>We’re still editing this one. The echo simulator in the lab shows the same idea.</p>
-          <p class="hint">For the team: save the file as <code>assets/video2.mp4</code> and it will play here automatically.</p>
+          <p>The video file isn’t here yet.</p>
+          <p class="hint">For the team: save the file as <code>assets/videos/highschool.mp4</code> and it will play here automatically.</p>
         </div>
       </div>
     </div>
-    <div class="vmeta"><span>Length <b data-duration>3–5 min</b></span><span>Level <b>Applied reasoning</b></span><span>Sensor <b>Ultrasonic distance</b></span></div>
+    <div class="vmeta"><span>Level <b>Applied reasoning</b></span><span>Sensor <b>Ultrasonic distance</b></span></div>
   </div>
 
   <section>
@@ -48,6 +48,7 @@
         <p>An <span class="term" data-term="ultrasonic">ultrasonic sensor</span> sends out a sound pulse and times the echo. The sound travels to the object <em>and back</em>, so the robot halves the trip.</p>
         <div class="formula">distance = speed × time ÷ 2<small>343 × 0.024 ÷ 2 ≈ 4.1 m</small></div>
         <p>But every reading wobbles a little. That’s <span class="term" data-term="noise">noise</span>. <strong>So robots repeat the measurement and take the <span class="term" data-term="average">average</span>.</strong></p>
+        <p>The video also gives a first look at <span class="term" data-term="fusion">sensor fusion</span> and localization: how a robot combines readings to work out where it is.</p>
       </div>
     </div>
     <div class="wrap">
@@ -56,6 +57,17 @@
         <div><div class="n">÷ 2</div><p>The sound goes there and back, so halve the total distance.</p></div>
         <div><div class="n">4.1 m</div><p>What an echo of 24 milliseconds means: 343 × 0.024 ÷ 2.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tight" id="video-quiz">
+    <div class="wrap">
+      <div class="lab-head">
+        <p class="for">Watched the video?</p>
+        <h2>Video 2 quiz.</h2>
+        <p class="sub">7 quick questions on what this video covers. You can use the <kbd>1</kbd>–<kbd>4</kbd> keys.</p>
+      </div>
+      <div class="quiz reveal" id="quiz-card" aria-live="polite"></div>
     </div>
   </section>
 
@@ -82,12 +94,89 @@
   <section class="tight">
     <div class="wrap pager">
       <a href="video1.html"><small>Previous level</small><b>Video 1 · Can robots really see?</b></a>
-      <a class="r" href="video3.html"><small>Next level</small><b>Video 3 · Does the robot feel anything?</b></a>
+      <a class="r" href="video3.html"><small>Next level</small><b>Video 3 · Where is Robo?</b></a>
     </div>
   </section>
 
 </main>
 <script src="scenes.js"></script>
 <script src="script.js"></script>
+<script>
+/* Quiz questions for this video. Edit freely: t = question, a = correct answer, o = wrong answers, e = explanation. */
+const QUIZ = [
+ {
+  "t": "Why can’t humans hear an ultrasonic sensor’s pulse?",
+  "a": "It is about 40 kHz, above our ~20 kHz hearing limit",
+  "o": [
+   "It is too quiet to hear",
+   "It only works in water",
+   "It is below 20 Hz"
+  ],
+  "e": "The pulse is around 40 kHz. Human hearing only goes up to about 20 kHz, so it is ultrasonic: too high for us to hear."
+ },
+ {
+  "t": "What is the time of flight?",
+  "a": "The time for the pulse to reach the wall and come back",
+  "o": [
+   "The time the robot takes to drive to the wall",
+   "How long the sensor stays switched on",
+   "The time sound takes to reach the wall only"
+  ],
+  "e": "The timer starts when the pulse is sent and stops when the echo returns, so it measures the full trip there and back."
+ },
+ {
+  "t": "In d = (v × t) ÷ 2, why do we divide by two?",
+  "a": "The sound travels to the wall and back",
+  "o": [
+   "The sensor has two parts",
+   "Sound is twice as fast as light",
+   "To convert milliseconds to seconds"
+  ],
+  "e": "v × t is the total distance the sound travelled: there and back. Half of that is the distance to the wall."
+ },
+ {
+  "t": "The echo returns after 11.7 ms. About how far is the wall? (v = 343 m/s)",
+  "a": "About 2.0 m",
+  "o": [
+   "About 4.0 m",
+   "About 0.2 m",
+   "About 40 m"
+  ],
+  "e": "343 × 0.0117 ≈ 4.01 m there and back. Divide by two: about 2.0 m."
+ },
+ {
+  "t": "Eight readings of the same wall come out as 2.03, 1.97, 2.05… What is this wobble called?",
+  "a": "Noise",
+  "o": [
+   "Drift",
+   "Bias",
+   "Echo"
+  ],
+  "e": "Random variation between readings is noise. Every real sensor has some, so robots take several readings and average them."
+ },
+ {
+  "t": "What changes the speed of sound in air?",
+  "a": "Temperature",
+  "o": [
+   "The colour of the wall",
+   "The size of the robot",
+   "The time of day"
+  ],
+  "e": "v ≈ 331.3 + 0.606 T. On a hot 35 °C day sound travels at about 352 m/s instead of 343 m/s."
+ },
+ {
+  "t": "Why might the echo never come back to the sensor?",
+  "a": "Soft surfaces absorb it, or slanted surfaces bounce it away",
+  "o": [
+   "The wall is painted white",
+   "The robot is moving too slowly",
+   "Sound can’t travel through air"
+  ],
+  "e": "Curtains and other soft things absorb sound, and angled surfaces reflect it in another direction."
+ }
+];
+const QUIZ_NEXT = { href: "video3.html", label: "Next: Video 3" };
+</script>
+<script src="lab.js"></script>
 </body>
 </html>

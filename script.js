@@ -13,7 +13,7 @@ document.documentElement.classList.remove('no-js');
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="site-nav">
     <div class="wrap">
-      <a class="brand" href="index.html">Can a Robot Know Anything?</a>
+      <a class="brand" href="index.html">RoboSense</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         ${links.map(([h, t]) => `<li><a href="${h}"${cur(h)}>${t}</a></li>`).join('')}
@@ -74,7 +74,6 @@ const GLOSSARY = {
   variance: ['Variance (σ²)', 'How spread out a sensor’s readings are. A smaller variance means a more trustworthy sensor.', 'Varians'],
   thermistor: ['Thermistor', 'A temperature sensor whose resistance changes with temperature.', 'Termistor'],
   tactile: ['Tactile sensor', 'A touch sensor that lets a robot feel contact and force.', 'Penderia sentuhan'],
-  hardproblem: ['Hard problem of consciousness', 'Chalmers (1995): even if we explain every step of how a signal is processed, why does it feel like anything? Explaining the mechanism is not the same as explaining experience.', 'Masalah sukar kesedaran']
 };
 (function () {
   let tip = null, owner = null, pinned = false;
