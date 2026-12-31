@@ -48,7 +48,7 @@
         <p><span class="term" data-term="proprioceptive">Proprioceptive</span> sensors like wheel encoders and the <span class="term" data-term="imu">IMU</span> measure the robot’s own motion. <span class="term" data-term="deadreckoning">Dead reckoning</span> adds those up, but small errors accumulate: <span class="term" data-term="drift">drift</span>. <span class="term" data-term="exteroceptive">Exteroceptive</span> sensors like ultrasonic, <span class="term" data-term="lidar">LiDAR</span>, cameras and <span class="term" data-term="gps">GPS</span> give absolute information, but each reading is noisy.</p>
         <p>Measure the same wall 100 times and the readings scatter around the true value. So instead of “Robo is at 4 m”, we say <strong>“Robo is at 4 m ± σ”</strong>. That is probabilistic localization.</p>
         <div class="formula">x̂ = (σ₂²·x₁ + σ₁²·x₂) ÷ (σ₁² + σ₂²)<small>Odometry says 4.0 m (σ = 1.0). The range sensor says 5.0 m (σ = 0.5). Fused: x̂ = 4.8 m, σ̂ ≈ 0.447 m.</small></div>
-        <p><strong>The fused estimate sits closer to the more reliable sensor, and is more certain than either one.</strong> A <span class="term" data-term="kalman">Kalman filter</span> repeats this predict-and-update step at every time step as Robo moves.</p>
+        <p><strong>The fused estimate sits closer to the more reliable sensor, and is more certain than either one.</strong> In the interactive simulation, making the range sensor noisier pulls the fused estimate back towards odometry, and the fused curve is always narrower than both.</p>
       </div>
     </div>
     <div class="wrap">
@@ -93,7 +93,7 @@
 
   <section class="tight">
     <div class="wrap pager">
-      <a href="video2.html"><small>Previous level</small><b>Video 2 · How far is the wall?</b></a>
+      <a href="video2.html"><small>Previous level</small><b>Video 2 · How far away is the wall?</b></a>
       <a class="r" href="interactive.html"><small>Keep going</small><b>The Interactive Lab</b></a>
     </div>
   </section>
@@ -165,14 +165,14 @@ const QUIZ = [
   "e": "Fusing two independent estimates always gives an uncertainty smaller than either one: 0.447 m vs 1.0 m and 0.5 m."
  },
  {
-  "t": "What does a Kalman filter do as the robot moves?",
-  "a": "Repeats predict and update at every time step",
+  "t": "In the simulation, you increase the range sensor’s σ. What happens to the fused estimate?",
+  "a": "It moves back towards the odometry estimate",
   "o": [
-   "Measures once at the start",
-   "Ignores the noisiest sensor",
-   "Only uses GPS"
+   "It snaps towards the range reading",
+   "It stays exactly the same",
+   "It becomes wider than both sensors"
   ],
-  "e": "A Kalman filter predicts the new position from motion, then updates it with fresh measurements, fusing again at every time step."
+  "e": "A bigger σ means a less reliable range sensor, so it gets less weight and the fused estimate moves back towards odometry. Decreasing σ does the opposite."
  }
 ];
 const QUIZ_NEXT = { href: "interactive.html", label: "Try the Interactive Lab" };
